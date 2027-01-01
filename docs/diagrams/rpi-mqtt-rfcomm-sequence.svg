@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" role="img" aria-labelledby="title description">
+  <title id="title">MQTT traffic over a two-way TCP-over-RFCOMM relay</title>
+  <desc id="description">A Raspberry Pi Zero W Mosquitto broker connects to a local TCP endpoint. The lan2blue relay connects over Bluetooth RFCOMM to blue2lan on a main Raspberry Pi, which connects to its local Mosquitto broker. MQTT packets travel in both directions over the established connection.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#253247"/>
+    </marker>
+    <marker id="arrow-return" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#52657f"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 22px Arial, sans-serif; fill: #172235; }
+      .note { font: 14px Arial, sans-serif; fill: #45556b; }
+      .actor { fill: #eef3f8; stroke: #52657f; stroke-width: 1.5; rx: 7; }
+      .actor-text { font: 600 14px Arial, sans-serif; text-anchor: middle; fill: #172235; }
+      .life { stroke: #9aa8b8; stroke-width: 1.2; stroke-dasharray: 6 6; }
+      .msg { stroke: #253247; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+      .reply { stroke: #52657f; stroke-width: 1.7; stroke-dasharray: 7 4; fill: none; marker-end: url(#arrow-return); }
+      .label { font: 13px Arial, sans-serif; text-anchor: middle; fill: #172235; stroke: #fff; stroke-width: 5px; paint-order: stroke; }
+      .section { font: 700 12px Arial, sans-serif; letter-spacing: 1.1px; fill: #718198; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1240" height="790"/>
+  <text class="title" x="40" y="34">MQTT messages over the Bluetooth RFCOMM relay</text>
+  <text class="note" x="40" y="58">The application uses a local TCP endpoint; the relay roles hold the peer and service link settings.</text>
+
+  <rect class="actor" x="45" y="78" width="150" height="54"/>
+  <rect class="actor" x="295" y="78" width="150" height="54"/>
+  <rect class="actor" x="545" y="78" width="150" height="54"/>
+  <rect class="actor" x="795" y="78" width="150" height="54"/>
+  <rect class="actor" x="1045" y="78" width="150" height="54"/>
+  <text class="actor-text" x="120" y="101"><tspan x="120">rpzw01</tspan><tspan x="120" dy="18">Mosquitto</tspan></text>
+  <text class="actor-text" x="370" y="101"><tspan x="370">lan2blue</tspan><tspan x="370" dy="18">local TCP :1884</tspan></text>
+  <text class="actor-text" x="620" y="101"><tspan x="620">Bluetooth RFCOMM</tspan><tspan x="620" dy="18">channel 4</tspan></text>
+  <text class="actor-text" x="870" y="101"><tspan x="870">blue2lan</tspan><tspan x="870" dy="18">TCP client</tspan></text>
+  <text class="actor-text" x="1120" y="101"><tspan x="1120">rpi3</tspan><tspan x="1120" dy="18">Mosquitto :1883</tspan></text>
+
+  <line class="life" x1="120" y1="132" x2="120" y2="765"/>
+  <line class="life" x1="370" y1="132" x2="370" y2="765"/>
+  <line class="life" x1="620" y1="132" x2="620" y2="765"/>
+  <line class="life" x1="870" y1="132" x2="870" y2="765"/>
+  <line class="life" x1="1120" y1="132" x2="1120" y2="765"/>
+
+  <text class="section" x="40" y="155">CONNECTION SETUP</text>
+  <line class="msg" x1="120" y1="175" x2="370" y2="175"/>
+  <text class="label" x="245" y="168">Open local TCP connection</text>
+  <line class="msg" x1="370" y1="215" x2="620" y2="215"/>
+  <text class="label" x="495" y="208">Connect to Bluetooth peer</text>
+  <line class="msg" x1="620" y1="255" x2="870" y2="255"/>
+  <text class="label" x="745" y="248">RFCOMM connection</text>
+  <line class="msg" x1="870" y1="295" x2="1120" y2="295"/>
+  <text class="label" x="995" y="288">Open TCP to local broker</text>
+
+  <text class="section" x="40" y="336">MQTT SESSION AND TRAFFIC</text>
+  <line class="msg" x1="120" y1="356" x2="370" y2="356"/>
+  <text class="label" x="245" y="349">MQTT CONNECT bytes</text>
+  <line class="msg" x1="370" y1="396" x2="620" y2="396"/>
+  <text class="label" x="495" y="389">Framed TCP bytes</text>
+  <line class="msg" x1="620" y1="436" x2="870" y2="436"/>
+  <text class="label" x="745" y="429">Framed TCP bytes</text>
+  <line class="msg" x1="870" y1="476" x2="1120" y2="476"/>
+  <text class="label" x="995" y="469">MQTT CONNECT bytes</text>
+
+  <line class="reply" x1="1120" y1="532" x2="120" y2="532"/>
+  <text class="label" x="620" y="525">CONNACK bytes return through the same relay chain</text>
+  <line class="msg" x1="120" y1="582" x2="1120" y2="582"/>
+  <text class="label" x="620" y="575">PUBLISH from rpzw01 broker to rpi3 broker</text>
+  <line class="reply" x1="1120" y1="622" x2="120" y2="622"/>
+  <text class="label" x="620" y="615">PUBACK returns to rpzw01</text>
+  <line class="reply" x1="1120" y1="682" x2="120" y2="682"/>
+  <text class="label" x="620" y="675">PUBLISH from rpi3 broker to rpzw01 broker</text>
+  <line class="msg" x1="120" y1="722" x2="1120" y2="722"/>
+  <text class="label" x="620" y="715">PUBACK returns to rpi3</text>
+
+  <text class="note" x="40" y="766">The relay forwards TCP bytes; it does not create MQTT messages or inspect topics.</text>
+</svg>
